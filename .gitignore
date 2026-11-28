@@ -2,6 +2,10 @@
 CV/latex/*.aux
 CV/latex/*.log
 CV/latex/*.out
+CV/latex/_build/
+
+# Local tool state
+.workbuddy/
 
 # Python
 __pycache__/

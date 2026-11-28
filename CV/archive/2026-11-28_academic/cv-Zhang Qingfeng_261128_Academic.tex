@@ -1,0 +1,210 @@
+% !TEX program = xelatex
+\documentclass[10pt,a4paper]{article}
+
+% === Packages ===
+\usepackage[left=18mm,right=18mm,top=15mm,bottom=14mm,headheight=13pt,headsep=4mm,footskip=7mm]{geometry}
+\usepackage{fontspec}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{ragged2e}
+\usepackage{lastpage}
+
+% === Fonts ===
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+
+% === Colors ===
+\definecolor{sectioncolor}{RGB}{25,59,103}
+\definecolor{linkcolor}{RGB}{25,59,103}
+\definecolor{graytext}{RGB}{90,96,106}
+
+% === Hyperlinks ===
+\hypersetup{
+    colorlinks=true,
+    linkcolor=linkcolor,
+    urlcolor=linkcolor,
+    pdfauthor={Qingfeng Zhang},
+    pdftitle={Curriculum Vitae - Qingfeng Zhang},
+    pdfsubject={Academic CV}
+}
+\urlstyle{same}
+
+% === Body typography ===
+\renewcommand{\normalsize}{\fontsize{10.5pt}{11.7pt}\selectfont}
+\normalsize
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+
+% === Section formatting ===
+\titleformat{\section}
+    {\fontsize{13pt}{15pt}\selectfont\bfseries\color{sectioncolor}}
+    {}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{9pt}{3.5pt}
+
+% === Lists ===
+\setlist[itemize]{label={\color{graytext}\textbullet},leftmargin=13pt,labelsep=4pt,topsep=1pt,itemsep=2.5pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=17pt,labelsep=5pt,topsep=1pt,itemsep=3.5pt,parsep=0pt,align=left}
+
+% === Page style ===
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[R]{\footnotesize\color{graytext}Qingfeng Zhang \textperiodcentered\ Curriculum Vitae}
+\fancyfoot[C]{\footnotesize\color{graytext}\thepage\ /\ \pageref{LastPage}}
+\fancypagestyle{firstpage}{%
+    \fancyhf{}%
+    \renewcommand{\headrulewidth}{0pt}%
+    \fancyfoot[C]{\footnotesize\color{graytext}\thepage\ /\ \pageref{LastPage}}%
+}
+
+% === Helpers ===
+\newcommand{\pubdoi}[1]{\allowbreak\mbox{doi:\href{https://doi.org/#1}{\nolinkurl{#1}}}}
+\newcommand{\project}[2]{\vspace{2pt}\noindent\textbf{#1}\hfill{\small\color{graytext}#2}\par\vspace{-1pt}}
+
+\begin{document}
+\RaggedRight
+\hyphenpenalty=1000
+\exhyphenpenalty=50
+\thispagestyle{firstpage}
+
+% ============ HEADER ============
+\begin{center}
+    {\fontsize{27pt}{29pt}\selectfont\bfseries Qingfeng Zhang}\\[3pt]
+    {\fontsize{11.5pt}{13pt}\selectfont\color{sectioncolor} Ph.D. Candidate \ | \ Urban Hydroclimate \& Scientific AI}\\[2pt]
+    {\small School of Water Resources and Hydropower Engineering}\\
+    {\small Wuhan University, Wuhan, China}\\[3pt]
+    {\small
+        \href{mailto:qingfengzhang@whu.edu.cn}{qingfengzhang@whu.edu.cn} \ | \
+        \href{https://stephenzqf.github.io/qingfengzhang/}{stephenzqf.github.io/qingfengzhang} \ | \
+        \href{https://sjyurbanlab.github.io/}{sjyurbanlab.github.io}
+    }
+\end{center}
+\vspace{-4pt}
+
+% ============ EDUCATION ============
+\section{Education}
+
+\textbf{Wuhan University} \hfill 2024--Present\\
+Ph.D. in Hydrology and Water Resources, School of Water Resources and Hydropower Engineering\\
+Supervisor: Prof. Jiyun Song
+
+\vspace{2pt}
+\textbf{Northwest A\&F University} \hfill 2020--2024\\
+B.Eng. in Hydrology and Water Resources Engineering\\
+Supervisor: Prof. Yi Li
+
+{\small\color{graytext}Ranked 1st in the postgraduate exemption examination; bachelor's thesis selected among the university's Top 100.}
+
+% ============ RESEARCH INTERESTS ============
+\section{Research Interests}
+
+\begin{itemize}
+    \item Urban hydroclimate, heat extremes, and land--atmosphere interactions
+    \item Urban climate modeling and high-resolution numerical weather prediction
+    \item Physics-informed machine learning and scientific artificial intelligence
+    \item Urban climate adaptation and heat-resilient cities
+\end{itemize}
+
+% ============ PUBLICATIONS ============
+\section{Publications}
+{\footnotesize\color{graytext}* Corresponding author.}\par\vspace{1pt}
+
+\noindent\textbf{Peer-reviewed Publications}
+\begin{enumerate}
+    \item Zhong Q, Song J*, Wang X, Zhang J, \textbf{Zhang Q}, Li Y. Modelling of lake--land breeze circulation in a diurnal cycle. \textit{Building and Environment} 293 (2026) 114319. \pubdoi{10.1016/j.buildenv.2026.114319}
+
+    \item \textbf{Zhang Q}, Li Y*, Hu Q, Yao N, Song X, Liu F, Pulatov B, Meng Q, Feng P. Impacts of Different Socioeconomic Development Levels on Extremely Wet/Dry Events in Mainland China. \textit{Water} 14(23) (2022) 3950. \pubdoi{10.3390/w14233950}
+\end{enumerate}
+
+\noindent\textbf{Manuscripts Under Review}
+\begin{enumerate}[resume]
+    \item \textbf{Zhang Q}, Song J*, Li Y, Gao Z, Xia J, Zhou Y. Heatwave risk reshaped by urban expansion--clustering nexus. \textit{Science Advances}. Under review.
+
+    \item \textbf{Zhang Q}, Song J*, Zhang J, Zhou Z, Zhou Y, Xia J. HyperClim-Former: A physics-guided deep learning model for hyperlocal urban climate and thermal stress prediction. \textit{Sustainable Cities and Society}. Under review.
+
+    \item \textbf{Zhang Q}, Song J*, Zhou Y, Liu H, Zhang X. UrbanNowCast: From Weather Stations to Rapid, High-Resolution Citywide Nowcasting. \textit{Building and Environment}. Under review.
+\end{enumerate}
+
+% ============ DOCTORAL RESEARCH ============
+\section{Doctoral Research in Urban Hydroclimate and Scientific AI}
+{\small\color{graytext}Wuhan University, School of Water Resources and Hydropower Engineering \hfill 2024--Present}\par
+
+\project{Urban Expansion and Heatwave Dynamics}{}
+\begin{itemize}
+    \item Quantifies how three-dimensional urban growth reshapes heatwave amplitude, frequency, and duration across 1,690 Chinese cities (1990--2022). A double-machine-learning design separates urbanization effects from large-scale climate variability, revealing distinct local densification and regional city-clustering pathways.
+\end{itemize}
+
+\project{HyperClim-Former: Hyperlocal Urban Thermal Environment}{}
+\begin{itemize}
+    \item Develops a physics-guided deep learning framework that couples mesoscale atmospheric forcing with three-dimensional urban morphology and dynamic shading to reconstruct street-level UTCI at 5~m and 10-minute resolution, supporting heat-aware routing and climate-just adaptation planning in dense cities.
+\end{itemize}
+
+\project{UrbanNowCast: High-Resolution Urban Weather Nowcasting}{}
+\begin{itemize}
+    \item Builds a station-to-grid nowcasting framework that fuses multi-source weather observations with physics-derived spatial context and graph-based learning to produce rapid, high-resolution citywide predictions for urban heat and weather early warning.
+\end{itemize}
+
+\newpage
+
+% ============ CONFERENCES ============
+\section{Selected Conference Presentations}
+\begin{enumerate}
+    \item \textbf{Zhang Q}, Song J. \textit{An Inductive Spatio-Temporal Graph Network for Fine-Resolution Urban Weather Nowcasting Integrating Multi-Source Data and Physical Constraints}. EGU General Assembly 2026, Vienna, Austria. \mbox{EGU26-2288}. Oral. \pubdoi{10.5194/egusphere-egu26-2288}
+
+    \item Song J, \textbf{Zhang Q}. \textit{The Role of Dynamic Urban Expansion in Shaping Thermal Environments: Evidence from China's 2000 Cities in Past Decades}. AOGS 2025, Singapore. \mbox{HS41-A005}. Oral.
+
+    \item \textbf{Zhang Q}, Song J. \textit{A Novel Hybrid Modeling Framework for Urban Heat Stress: Combining Physical Simulations and CNN-Transformer Networks in Wuhan}. AOGS 2025, Singapore. \mbox{HS41-A006}. Poster.
+
+    \item \textbf{Zhang Q}, Song J. \textit{The Role of Dynamic Urban Expansion in Shaping Thermal Environments: Evidence from China's 2000 Cities in Past Decades}. ICUC12, Rotterdam, The Netherlands. \mbox{ICUC12-171}. Oral. \pubdoi{10.5194/icuc12-171}
+
+    \item Song J, \textbf{Zhang Q}. \textit{A Hybrid Modeling Framework for High-Resolution Humid Heat Mapping in Metropolitan Wuhan: Integrating Physical Simulations and Deep Learning}. ICUC12, Rotterdam, The Netherlands. \mbox{ICUC12-201}. Oral. \pubdoi{10.5194/icuc12-201}
+
+    \item \textbf{Zhang Q}, Song J. \textit{A Hybrid Modeling Framework for High-Resolution Wet-Heat Mapping in Metropolitan Areas: Integrating Physical Simulation and Deep Learning}. 4th IAHR-YPN PhD Forum, Dalian, China. Oral.
+
+    \item \textbf{Zhang Q}, Song J. \textit{Urban Climate Modeling with AI-Hybrid Approaches}. Hong Kong Workshop, Hong Kong, China. Oral.
+\end{enumerate}
+
+% ============ HONORS ============
+\section{Honors \& Awards}
+\begin{enumerate}
+    \item \textbf{Report Innovation Award}, 4th IAHR-YPN PhD Forum, Dalian, China, 2025.
+    \item \textbf{Excellent Student Presentation Award}, 10th Youth Geoscience Forum, Hefei, China, 2025.
+    \item \textbf{Second Prize}, China Graduate Smart City Technology and Creative Design Competition, 2025.
+    \item \textbf{National Grand Prize}, National College Students' Water Resources Innovation Design Competition, 2023.
+    \item \textbf{Provincial First Prize}, National Student Mathematics Competition (Non-Mathematics), 2023.
+    \item \textbf{National First Prize and Third Runner-up}, China Engineering Robotics Competition and International Open Competition, 2022.
+    \item \textbf{International Honorable Mention}, Mathematical Contest in Modeling, 2022.
+    \item \textbf{National Grand Prize}, Huawei Cup National College Students' Innovation Design Competition in Agricultural Water Conservancy Engineering, 2021.
+\end{enumerate}
+
+% ============ SKILLS ============
+\section{Technical Skills}
+\begin{itemize}
+    \item \textbf{Numerical Modeling \& HPC:} WRF and WRF-UCM (multi-domain nesting, urban canopy schemes); MPI parallel computing; large-scale NetCDF processing on HPC clusters.
+    \item \textbf{Scientific AI:} Spatiotemporal graph neural networks, diffusion models, Transformers, CNNs, physics-informed neural networks; causal inference; transfer learning; SHAP.
+    \item \textbf{Scientific Programming:} Python (PyTorch, xarray, pandas, scikit-learn), C++, R, MATLAB; distributed and mixed-precision training; agent-based modeling; Linux/HPC.
+    \item \textbf{Geospatial \& Environmental Data:} ArcGIS, QGIS, UMEP, ENVI-met, CAD, Origin; LiDAR, satellite, and mobile-sensor fusion; local climate zones; thermal comfort indices.
+    \item \textbf{Languages:} English (CET-6: 536), Chinese (native).
+\end{itemize}
+
+% ============ ADDITIONAL RESEARCH ============
+\section{Additional Research Experience}
+
+\textbf{Cumulative Effects of Hydrology and Ecology in the Yellow River Basin} \hfill 2022--2023\\
+Project Lead, Northwest A\&F University
+\begin{itemize}
+    \item Built a large-scale cumulative-effect model and remote-sensing pipelines to quantify hydrology--ecosystem coupling across the basin.
+\end{itemize}
+
+\vspace{2pt}
+\textbf{Development and Design of Robot Visual Aid System} \hfill 2021--2022\\
+Core Member, Northwest A\&F University
+\begin{itemize}
+    \item Developed OpenCV-based real-time object detection on Linux for RoboMaster league and agricultural picking robots.
+\end{itemize}
+
+\end{document}

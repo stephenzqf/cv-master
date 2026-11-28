@@ -2,42 +2,59 @@
 
 ## Project Overview
 
-This is a personal Curriculum Vitae (CV) project for **Zhang Qingfeng** (张庆峰), a PhD candidate in Water Resources and Hydropower Engineering at Wuhan University. The project maintains his CV in multiple output formats (LaTeX/PDF and Word/DOCX), submission cover letters, a personal academic website, and a small utility for extracting text from award certificate PDFs.
+This is a personal Curriculum Vitae (CV) project for **Zhang Qingfeng** (张庆峰), a PhD candidate in Hydrology and Water Resources at Wuhan University. The project maintains his CV in multiple output formats (LaTeX/PDF and Word/DOCX), a personal academic website, and small utilities for document formatting and certificate text extraction.
 
 ## Directory Structure
 
 ```
 cv-master/
 ├── CV/
-│   ├── latex/                              # LaTeX source and build artifacts
-│   │   ├── cv-Zhang Qingfeng_260608.tex    # Main CV source (XeLaTeX)
-│   │   ├── cv-Zhang Qingfeng_260608.pdf    # Compiled PDF output
-│   │   ├── cv-Zhang Qingfeng_260608.aux    # LaTeX auxiliary (toc/bookmarks)
-│   │   ├── cv-Zhang Qingfeng_260608.out    # LaTeX hyperref bookmarks
-│   │   └── cv-Zhang Qingfeng_260608.log    # Compilation log
-│   ├── paper/                              # Submission cover letters (PDF)
-│   │   ├── Cover Letter.pdf                # Science Advances (2026-03-28)
-│   │   ├── cover_letter.pdf                # ACP (2026-05-29)
-│   │   └── npj.pdf                         # npj Urban Sustainability (2026-05-22)
-│   ├── cv-Zhang Qingfeng_260101.docx       # Earlier DOCX version (2026-01-01)
-│   ├── cv-Zhang Qingfeng_260608.docx       # DOCX version (2026-06-08, regenerated via pandoc)
-│   └── cv-Zhang Qingfeng_260608.pdf        # Latest PDF version
+│   ├── latex/
+│   │   ├── cv.tex                          # Single authoritative CV source (XeLaTeX)
+│   │   └── _build/                         # Compilation output (Git-ignored)
+│   ├── current/                            # Current deliverables
+│   │   ├── Qingfeng_Zhang_CV.pdf           # Current PDF
+│   │   └── Qingfeng_Zhang_CV.docx          # Current DOCX
+│   └── archive/                            # Historical versions (byte-for-byte preserved)
+│       ├── 2026-01-01/                     # 260101 DOCX
+│       ├── 2026-06-08/                     # 260608 tex/pdf/docx
+│       ├── 2026-11-28_preacademic/         # 261128 tex/pdf/docx
+│       └── 2026-11-28_academic/            # 261128_Academic tex/pdf/docx
+├── Figure/                                 # Source portrait image
+├── docs/
+│   ├── lab-website-update.md               # Text + CV handoff for the lab website
+│   └── CV_CHANGELOG.md                     # Version history
+├── tools/
+│   ├── extract_cert.py                     # Extract text from certificate PDFs
+│   └── format_cv_docx.py                   # Pandoc DOCX layout pass (CLI arg)
+├── .github/workflows/deploy.yml            # GitHub Pages deployment workflow
 ├── Website/                                # Personal academic website
 │   ├── index.html                          # Single-page site (all CV sections)
-│   └── styles.css                          # Styles (blue academic theme)
-├── extract_cert.py                         # Python script: extract text from certificate PDFs (CLI arg)
-├── cert_text.txt                           # Sample output from extract_cert.py
-└── AGENTS.md                               # This file
+│   ├── styles.css                          # Styles (blue academic theme)
+│   ├── cv.pdf                              # Downloadable CV (byte-identical to current PDF)
+│   ├── profile.jpg
+│   ├── logo.svg
+│   ├── favicon.png
+│   └── apple-touch-icon.png
+├── .gitignore
+├── AGENTS.md                               # This file
+└── README.md
 ```
+
+Historical submission cover letters and certificate extracts are **not** stored in this public repository. They live in a private archive outside the repo.
 
 ## File Naming Convention
 
-All CV files follow the pattern: `cv-Zhang Qingfeng_YYMMDD.ext`
+The current deliverables use stable names: `CV/latex/cv.tex`, `CV/current/Qingfeng_Zhang_CV.pdf`, `CV/current/Qingfeng_Zhang_CV.docx`, `Website/cv.pdf`.
 
-- `260101` = 2026-01-01 (earlier DOCX version)
-- `260608` = 2026-06-08 (latest version, date of last LaTeX compilation per the log file)
+Archived versions keep the pattern `cv-Zhang Qingfeng_YYMMDD.ext` under `CV/archive/<date>/`:
 
-When updating the CV: rename the `.tex` file to the new date, recompile twice with XeLaTeX, regenerate the DOCX via pandoc, and copy the PDF to `CV/`.
+- `2026-01-01` = 260101 DOCX
+- `2026-06-08` = 260608 tex/pdf/docx
+- `2026-11-28_preacademic` = 261128 tex/pdf/docx
+- `2026-11-28_academic` = 261128_Academic tex/pdf/docx
+
+When updating the CV: edit `CV/latex/cv.tex`, recompile twice with XeLaTeX, regenerate the DOCX, then copy the PDF to `CV/current/` and `Website/cv.pdf`. Archive the previous current files before replacing them, and verify all three PDF copies share the same SHA-256.
 
 ## Technology Stack
 
@@ -46,26 +63,26 @@ When updating the CV: rename the `.tex` file to the new date, recompile twice wi
 - **Compiler**: XeLaTeX (required — uses `fontspec` for system fonts)
 - **TeX Distribution**: TeX Live 2025
 - **Key Packages Used**:
-  - `geometry` — page margins (0.50in top, 0.35in bottom, 0.65in left/right)
+  - `geometry` — A4, 18 mm left/right, 15 mm top, 14 mm bottom
   - `fontspec` — system font loading (Times New Roman for body, Arial for sans-serif)
   - `titlesec` — custom section heading formatting
-  - `enumitem` — compact list styling with `--` bullets
+  - `enumitem` — compact list spacing
   - `hyperref` — PDF hyperlinks and metadata
-  - `xcolor` — custom colors (`sectioncolor` RGB 30,60,120)
-  - `fontawesome5` — email icon in header
+  - `fancyhdr` / `lastpage` — running header and page numbers
+  - `xcolor` — custom colors (`sectioncolor` RGB 25,59,103)
 - **Document class**: `article`, 10pt, A4 paper
 - **Output**: 2-page PDF
 
 ### Website
 
 - Plain static HTML5 + CSS3, no JavaScript, no build step. Single page with anchor navigation.
-- Sections: About, Education, Research Interests, Publications, Conferences, Research Experience, Awards, Skills, Contact.
-- Responsive design (breakpoints 992px / 768px / 576px). Deployed via GitHub Pages.
+- Sections: About Me, Publications, Research Experience, Conference Presentations, Honors & Awards, Skills. The sidebar carries research interests, education, and contact.
+- Responsive design (breakpoints 960px / 600px). Deployed via GitHub Pages.
 
 ### Python
 
 - **Runtime**: Python 3.12
-- **Dependency**: `PyPDF2` (used in `extract_cert.py`)
+- **Dependency**: `PyPDF2` (used in `tools/extract_cert.py`), `python-docx` (used in `tools/format_cv_docx.py`)
 - No `requirements.txt`, `pyproject.toml`, or virtual environment setup exists.
 
 ## Build and Test Commands
@@ -75,27 +92,30 @@ When updating the CV: rename the `.tex` file to the new date, recompile twice wi
 ```bash
 # From within CV/latex directory
 cd CV/latex
-xelatex "cv-Zhang Qingfeng_260608.tex"
+xelatex -interaction=nonstopmode -halt-on-error -output-directory=_build cv.tex
 
 # To ensure bookmarks resolve correctly (from .out), run twice:
-xelatex "cv-Zhang Qingfeng_260608.tex"
-xelatex "cv-Zhang Qingfeng_260608.tex"
+xelatex -interaction=nonstopmode -halt-on-error -output-directory=_build cv.tex
 ```
 
 The first comment line (`% !TEX program = xelatex`) serves as a directive for editors like TeXstudio to auto-select the XeLaTeX compiler.
 
+Acceptance checks: exit code 0, `Output written ... (2 pages)`, no `!` errors, no `Overfull \hbox`.
+
 ### Regenerate the DOCX (LaTeX → Word)
 
 ```bash
-pandoc "CV/latex/cv-Zhang Qingfeng_260608.tex" -o "CV/cv-Zhang Qingfeng_260608.docx" --from latex
+pandoc "CV/latex/cv.tex" -o "$env:TEMP/cv_raw.docx" --from latex
+python tools/format_cv_docx.py "$env:TEMP/cv_raw.docx"
+Copy-Item "$env:TEMP/cv_raw.docx" "CV/current/Qingfeng_Zhang_CV.docx" -Force
 ```
 
-Note: pandoc does not render `fontawesome5` icons; the email line in the DOCX may show a placeholder glyph. Manual cleanup in Word may be needed.
+The layout pass sets A4/margins, Times New Roman 10.5 pt, section colors, and a page-number footer. Verify the result with Word COM page count only; do not require pixel parity with the PDF.
 
 ### Run the Certificate Extraction Script
 
 ```bash
-python extract_cert.py <path-to-certificate.pdf>
+python tools/extract_cert.py <path-to-certificate.pdf>
 ```
 
 The script takes the PDF path as a CLI argument (no more hardcoded path) and prints each page's text with UTF-8 output.
@@ -104,35 +124,36 @@ The script takes the PDF path as a CLI argument (no more hardcoded path) and pri
 
 The CV is organized into the following sections (in order):
 
-1. **Header** — Name, email (with Font Awesome envelope icon)
-2. **Education Background** — PhD at Wuhan University (2024–Now, supervisor Prof. Jiyun Song), B.Eng. at Northwest A&F University (2020–2024, supervisor Prof. Yi Li)
-3. **Research Interests** — 3 items (urban climate dynamics; physics-informed spatiotemporal deep learning; climate-just urban informatics)
-4. **Journal Publications** — 2 published (Building and Environment 2026; Water 2022) + 3 submitted/under review (ACP, npj Urban Sustainability, Science Advances)
-5. **Conference Presentations** — 11 presentations (EGU 2026 ×2, ICUC12 ×2, AOGS 2025 ×2, etc.)
-6. **Research & Project Experience** — 4 projects (PhD research: causal ML / HyperClim-Former / STGNN nowcasting; Yellow River Basin; Robot Vision; Water Platform)
-7. **Competition Awards** — 12 awards (robotics, water resources, mathematical modeling, etc.)
-8. **Skills** — HPC/WRF, AI/Deep Learning, Scientific Programming, Geospatial Analysis, Languages
+1. **Header** — Name, title line (Urban Hydroclimate & Scientific AI), affiliation, email/website/research-group links
+2. **Education** — Ph.D. in Hydrology and Water Resources at Wuhan University (2024–present, supervisor Prof. Jiyun Song), B.Eng. at Northwest A&F University (2020–2024, supervisor Prof. Yi Li)
+3. **Research Interests** — 4 items (urban hydroclimate and heat extremes; urban climate modeling and NWP; physics-informed ML and scientific AI; climate adaptation)
+4. **Publications** — 2 peer-reviewed (Building and Environment 2026; Water 2022) + 3 under review (Science Advances; Sustainable Cities and Society; Building and Environment)
+5. **Doctoral Research** — 3 subprojects (urban expansion and heatwaves; HyperClim-Former; UrbanNowCast)
+6. **Selected Conference Presentations** — 7 selected in CV; complete list of 11 on the website
+7. **Honors & Awards** — 8 selected in CV; complete list of 12 on the website
+8. **Technical Skills** — 5 categories (numerical modeling and HPC; scientific AI; scientific programming; geospatial data; languages)
+9. **Additional Research Experience** — 2 undergraduate projects (Yellow River Basin; robot vision)
 
 ## Custom LaTeX Commands
 
 The `.tex` file defines two convenience commands:
 
-- `\cvitembf{label}{text}` — An `\item` with bold label (used in Skills section)
-- `\cventry{number}{text}` — A numbered `\item` with bold number (not currently used)
+- `\pubdoi{doi}` — Renders a non-breaking, clickable `doi:` link.
+- `\project{title}{date}` — Renders a research subproject heading with a right-aligned date.
 
 ## Code Style Guidelines
 
 ### LaTeX
 
 - The `.tex` file uses single-line commenting (no block comments) with `% === SECTION NAME ===` style section dividers.
-- Indentation: consistent 4-space indent within environments.
+- Indentation: 4 spaces inside environments, except `itemize` bodies which use 4 spaces as well.
 - The file encoding is UTF-8 (required for XeLaTeX with `fontspec`).
 - Line endings: LF (Unix-style), though the environment is Windows.
 - When editing: **do not change the `% !TEX program = xelatex` magic comment** on line 1.
 
 ### Python
 
-- `extract_cert.py` uses a flat procedural style with no function definitions. Keep it simple.
+- `tools/extract_cert.py` uses a flat procedural style with no function definitions. Keep it simple.
 - Line endings: LF. Output is UTF-8 via `sys.stdout.reconfigure`.
 - Basic error handling: missing argument, unreadable PDF, per-page extraction errors.
 
@@ -148,7 +169,8 @@ The `.tex` file defines two convenience commands:
 
 ## Notes
 
-- There is **no build automation**, **no CI/CD**, and **no test suite** — this is a simple document project.
-- The LaTeX source is the authoritative version for the latest CV (260608). DOCX is regenerated via pandoc; the website mirrors the same content.
-- The `CV/latex/` directory contains build artifacts (`.aux`, `.log`, `.out`) that are regenerated on each compilation and do not need to be version-controlled, though they are currently tracked in the repository.
+- There is **no test suite**, but a GitHub Actions workflow (`.github/workflows/deploy.yml`) deploys `Website/` to GitHub Pages on every push to `main`.
+- `CV/latex/cv.tex` is the single authoritative content source. DOCX is regenerated via pandoc plus `tools/format_cv_docx.py`; the website is edited by hand and must be kept in sync with the LaTeX source.
+- `CV/latex/_build/` holds all compilation artifacts (`.aux`, `.log`, `.out`, `.pdf`) and is ignored by Git.
+- Three PDF copies (`CV/latex/_build/cv.pdf`, `CV/current/Qingfeng_Zhang_CV.pdf`, `Website/cv.pdf`) must be byte-identical; verify with SHA-256 after every update.
 - The website is deployed to GitHub Pages from this repository's `Website/` folder.
